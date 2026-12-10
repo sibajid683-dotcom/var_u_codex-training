@@ -1,37 +1,39 @@
-# CodeX free website starter
+# CodeX website – update and publishing notes
 
 Brand: `var U = "CodeX"`  
-Formal issuer: `CodeX – Independent Training Initiative`  
-Founder & instructor: `Sibaji Das`
+Founder & independent instructor: `Sibaji Das`  
+Official email: `varucodex@gmail.com`  
+Website hosting: GitHub Pages (free public static hosting)
 
-## Publish free with GitHub Pages
-1. Create/sign in to GitHub.
-2. Create a **public** repository named `codex-training` (or another name).
-3. Upload every file and the `assets` folder from this package to the repository root.
-4. Open repository **Settings → Pages**.
-5. Under Build and deployment, select **Deploy from a branch**, choose `main` and `/ (root)`, then Save.
-6. GitHub will display the actual public URL after deployment. Use only that URL; do not guess it.
-7. Replace the contact placeholders in `index.html` before publishing.
+## Website contents
+- Updated homepage and instructor information
+- 3-month Foundation course with full monthly / class-wise syllabus
+- 6-month Comprehensive course with full monthly / class-wise syllabus
+- Current fees: ₹1,000 per month; ₹3,000 for 3 months; ₹6,000 for 6 months
+- Online format: four live classes per month, 2–3 hours per class, batches of 5–15
+- Email contact links
+- Google Form enquiry button, ready for the real responder URL
+- Certificate status disclosure; the live verification registry is not active yet
 
-## Connect certificate verification
-The website is intentionally not connected to a certificate registry yet. Do not issue QR certificates until this setup is completed and tested.
-1. Create a Google Sheet with a tab named `Certificates`.
-2. Row 1 must contain these headers exactly: `certificateId`, `learnerName`, `courseTitle`, `issueDate`, `duration`, `assessment`, `status`.
-3. Add only real issued certificates. Use status `Valid`, `Revoked` or `Superseded`.
-4. In the Sheet choose **Extensions → Apps Script** and paste `google-apps-script.gs`.
-5. Deploy → New deployment → Web app. Execute as **Me**; access **Anyone**. Understand that this makes the lookup endpoint public. Put only public verification fields in the sheet.
-6. Copy the exact deployed Web App URL into `config.js` as `verificationApiUrl`.
-7. Upload the updated `config.js` to GitHub and wait for redeployment.
-8. Test a valid ID, an unknown ID, and revoked/superseded records before printing any QR codes.
+## Upload updated files to the existing GitHub repository
+1. Extract the ZIP on your computer.
+2. Open the existing repository `var_u_codex-training` on GitHub and make sure the branch is `main`.
+3. Open **Add file → Upload files**.
+4. Upload the updated files from this folder: `index.html`, `styles.css`, `script.js`, `config.js`, `SETUP.md`, and `GOOGLE_FORMS_SETUP.md`.
+5. Do not delete or replace the existing `assets/codex-hero.png`; it is already in the repository. If GitHub upload asks to replace files with the same names, confirm the replacements for the updated files only.
+6. Commit directly to `main` with message `Update CodeX courses and admissions information`.
+7. Wait for GitHub Pages to redeploy and refresh the live site.
 
-## Privacy and security
-- Never publish phone, email, address, date of birth, payment data, identity documents or private marks in the public register.
-- Restrict Sheet editing to the issuer; use two-factor authentication and keep a separate private backup.
-- This starter is a public read-only lookup. It does not include a secure admin portal, rate limiting or tamper-proof audit logs. For a larger operation, use a proper authenticated backend/database.
-- Generate QR codes only after the website and verification endpoint are live and tested. QR should point to the actual public verification page with the certificate ID.
+The `assets/codex-hero.png` file is included in this ZIP as a backup. If uploading the entire extracted folder, it may be uploaded to the existing `assets` folder too; keep the path exactly `assets/codex-hero.png`.
 
-## Operating checklist
-Publish the actual syllabus, learning outcomes, prerequisites, dates, instructional hours, total fee, payment terms, cancellation/withdrawal and refund policy before taking payment. Give receipts. Maintain enrolment, attendance, assessment, completion and refund records. Certificates must accurately describe what the learner completed and passed. Never claim government, UGC, AICTE, NSDC or university accreditation unless written approval exists.
+## Connect Google Forms
+Follow `GOOGLE_FORMS_SETUP.md`. The website cannot receive Google Form responses until you create the form under the CodeX Google account and paste its public responder URL into `config.js`.
 
-## Legal and tax checks for West Bengal
-This is a technical starter, not a legal opinion. Before regular paid enrolment, confirm with a West Bengal CA/CS or local lawyer whether your activity requires municipal Certificate of Enlistment/trade licence, Shops & Establishments registration, professional tax enrolment or other local permissions. GST registration is generally threshold-based for services, but education exemptions and online-service classification are fact-specific. Report course income under the correct income-tax head and keep accounts/receipts.
+## Certificate verification
+The certificate verification registry is not active. Do not issue QR-enabled certificates or represent online verification as operational until a certificate register and verification service have been configured and tested.
+
+## Important public representation
+CodeX is an independent training initiative. Do not claim university, UGC, AICTE, NSDC, government or other institutional affiliation/accreditation unless a formal written arrangement authorises that exact claim. If an organisation collaboration is later confirmed, update the website only with the organisation's written approval and accurate issuer/assessment details.
+
+## Privacy and student data
+Keep student enquiry responses in the account's private Google Forms / Sheets workspace. Do not publish names, phone numbers, email addresses, payment information, identity documents or private assessment records in the public GitHub repository. Restrict access to the form response spreadsheet to authorised people.

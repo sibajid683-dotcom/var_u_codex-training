@@ -1,1 +1,17 @@
-document.getElementById('yr').textContent=new Date().getFullYear();document.getElementById('vf').addEventListener('submit',async e=>{e.preventDefault();const id=document.getElementById('cid').value.trim();const out=document.getElementById('result');const url=window.CODEX_CONFIG?.verificationApiUrl;if(!url){out.textContent='Registry not connected. Do not treat this page as proof that a certificate is valid.';return;}out.textContent='Checking official register…';try{const r=await fetch(url+'?id='+encodeURIComponent(id));const d=await r.json();out.textContent=d.found?`Status: ${d.status} | Learner: ${d.learnerName} | Course: ${d.courseTitle} | Certificate ID: ${d.certificateId} | Issue date: ${d.issueDate} | Duration: ${d.duration}`:'No matching certificate found. Check the ID or contact CodeX.';}catch(_){out.textContent='Verification service unavailable. Please try again later.';}});
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const config = window.CODEX_CONFIG || {};
+const formLink = document.getElementById('googleFormLink');
+const formStatus = document.getElementById('formStatus');
+
+if (config.googleFormUrl && /^https:\/\/docs\.google\.com\/forms\//.test(config.googleFormUrl)) {
+  formLink.href = config.googleFormUrl;
+  formLink.target = '_blank';
+  formLink.rel = 'noopener noreferrer';
+  formLink.textContent = 'Open student enquiry form';
+  formStatus.textContent = 'Opens the official CodeX Google Form in a new tab.';
+} else {
+  formLink.href = 'mailto:varucodex@gmail.com?subject=Please%20send%20me%20the%20CodeX%20admission%20form';
+  formLink.textContent = 'Request Google admission form';
+  formStatus.textContent = 'The Google Form link will be connected here after the form is created. For now, request it by email.';
+}
