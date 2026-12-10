@@ -1,7 +1,7 @@
-// CodeX public website settings.
-// After creating your Google Form, paste its responder URL into googleFormUrl.
-// Example format: https://docs.google.com/forms/d/e/FORM_ID/viewform
+// Public CodeX website configuration.
+// Admission form is live. Add public payment/verification links only after testing them.
 window.CODEX_CONFIG = {
-  googleFormUrl: "",
+  googleFormUrl: "https://forms.gle/5FwZUkMJnGCf7vWj6",
+  monthlyPaymentFormUrl: "",
   certificateVerificationApiUrl: ""
 };
