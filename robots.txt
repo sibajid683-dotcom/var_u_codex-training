@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sibajid683-dotcom.github.io/var_u_codex-training/sitemap.xml
