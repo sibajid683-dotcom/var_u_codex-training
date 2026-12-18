@@ -33,22 +33,28 @@
   </script>
 </head>
 <body class="intro-active">
-<div class="space-intro" id="spaceIntro" aria-label="var U CodeX interactive Earth entrance">
+<div class="space-intro" id="spaceIntro" aria-label="var U CodeX cinematic Earth entrance">
   <div class="space-stars" aria-hidden="true"></div>
-  <div class="intro-topline"><a class="intro-brand" href="#home">var U = <b>"CodeX"</b></a><span class="intro-status"><i></i> EARTH OBSERVATION MISSION</span></div>
+  <div class="intro-topline"><a class="intro-brand" href="#home">var U = <b>"CodeX"</b></a><span class="intro-status"><i></i> EARTH OBSERVATION MISSION · 001</span></div>
   <div class="intro-center">
-    <p class="intro-kicker">A NEW WAY TO EXPLORE GEOGRAPHY</p>
-    <h1>Explore beyond<br><em>the ordinary.</em></h1>
-    <p class="intro-subtitle">Programming · Earth observation · Geospatial science</p>
+    <div class="intro-copy-block">
+      <p class="intro-kicker">A NEW WAY TO EXPLORE GEOGRAPHY</p>
+      <h1>Explore beyond<br><em>the ordinary.</em></h1>
+      <p class="intro-subtitle">Programming · Earth observation · Geospatial science</p>
+      <div class="intro-mission-note"><span class="mission-line"></span><span>FROM ORBIT TO INSIGHT</span></div>
+      <button class="launch-button" id="launchMission" type="button">Enter the CodeX universe <span>↗</span></button>
+    </div>
     <button class="earth-stage" id="earthEnter" type="button" aria-label="Touch the Earth to enter the CodeX website">
       <span class="earth-glow" aria-hidden="true"></span>
-      <span class="earth-fallback" aria-hidden="true"><span class="earth-land"></span></span>
+      <span class="earth-fallback" aria-hidden="true"><img src="https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg" alt=""></span>
       <canvas id="earthCanvas" aria-hidden="true"></canvas>
+      <span class="earth-atmosphere" aria-hidden="true"></span>
       <span class="earth-orbit orbit-one" aria-hidden="true"></span><span class="earth-orbit orbit-two" aria-hidden="true"></span>
+      <span class="satellite-label"><i></i> ORBITAL IMAGING UNIT</span>
       <span class="earth-hint"><span class="pulse-dot"></span> TOUCH THE EARTH TO ENTER</span>
     </button>
-    <button class="launch-button" id="launchMission" type="button">Enter the CodeX universe <span>↗</span></button>
   </div>
+  <div class="intro-coordinates" aria-hidden="true"><span>MISSION / GEO-01</span><span>LAT 27° 59′ N · LON 86° 55′ E</span><span>LIVE ORBITAL VIEW</span></div>
   <div class="intro-bottom"><span>LEARN THE TOOLS. UNDERSTAND THE EARTH.</span><button id="skipIntro" type="button">Skip intro <span>→</span></button></div>
   <div class="launch-flash" aria-hidden="true"></div>
 </div>
@@ -234,8 +240,9 @@
   <div class="contact-panel"><div><small>FOUNDER &amp; INDEPENDENT INSTRUCTOR</small><h3>Sibaji Das</h3><p>For course details, batch availability, admission and payment queries.</p></div><a class="email-link" href="mailto:varucodex@gmail.com">varucodex@gmail.com <span>↗</span></a></div>
 </section>
 </main>
+<div id="routeLayer" class="route-layer" aria-live="polite" aria-hidden="true"></div>
 <aside class="disclosure"><strong>Important status disclosure</strong><p>var U = "CodeX" is an independent training initiative. Its own certificates document course completion and/or practical assessment. They are not university degrees, academic credits, government qualifications or certificates accredited or approved by UGC, AICTE, NSDC or any government authority. No such affiliation or accreditation is claimed.</p></aside>
 <footer><a class="footer-logo" href="#home">var U = <b>"CodeX"</b></a><span>© <span id="year"></span> var U = "CodeX" · Independent online training initiative · India</span><a href="mailto:varucodex@gmail.com">Contact</a><button class="replay-intro" id="replayIntro" type="button">Replay Earth intro ↗</button></footer>
-<script src="config.js"></script><script src="script.js"></script><script type="module" src="space.js"></script>
+<script src="config.js"></script><script src="script.js"></script><script src="navigation.js"></script><script type="module" src="space.js"></script>
 </body>
 </html>

@@ -1,5 +1,4 @@
-// Interactive Earth entrance for var U = "CodeX". Three.js is loaded from a public CDN;
-// a CSS globe remains available if WebGL or the CDN is unavailable.
+// Cinematic, physically-inspired Earth and a detailed orbital imaging satellite.
 const intro = document.getElementById('spaceIntro');
 const earthButton = document.getElementById('earthEnter');
 const launchButton = document.getElementById('launchMission');
@@ -12,75 +11,87 @@ function closeIntro() {
   if (!intro || intro.classList.contains('is-hidden')) return;
   intro.classList.add('launching');
   window.setTimeout(() => {
-    intro.classList.add('is-hidden');
-    document.body.classList.remove('intro-active');
-    sessionStorage.setItem('codexEarthIntroSeen', 'yes');
-  }, reduceMotion ? 0 : 650);
+    intro.classList.add('is-hidden'); document.body.classList.remove('intro-active');
+    try { sessionStorage.setItem('codexEarthIntroSeen', 'yes'); } catch {}
+  }, reduceMotion ? 0 : 1050);
 }
 function openIntro() {
   if (!intro) return;
-  sessionStorage.removeItem('codexEarthIntroSeen');
-  intro.classList.remove('is-hidden', 'launching');
-  document.body.classList.add('intro-active');
+  try { sessionStorage.removeItem('codexEarthIntroSeen'); } catch {}
+  intro.classList.remove('is-hidden', 'launching'); document.body.classList.add('intro-active');
   window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
 }
 [earthButton, launchButton, skipButton].forEach(el => el?.addEventListener('click', closeIntro));
 replayButton?.addEventListener('click', openIntro);
-if (sessionStorage.getItem('codexEarthIntroSeen') === 'yes') {
-  intro?.classList.add('is-hidden'); document.body.classList.remove('intro-active');
-}
-
-// Add gentle 3D tilt to interactive learning cards on pointer devices only.
-if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion) {
-  document.querySelectorAll('.course-card,.admission-card').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX-r.left)/r.width-.5;
-      const y = (e.clientY-r.top)/r.height-.5;
-      card.style.transform = `perspective(900px) rotateY(${x*3}deg) rotateX(${-y*2}deg) translateY(-4px)`;
-    });
-    card.addEventListener('pointerleave', () => card.style.transform = '');
-  });
-}
+try { if (sessionStorage.getItem('codexEarthIntroSeen') === 'yes') { intro?.classList.add('is-hidden'); document.body.classList.remove('intro-active'); } } catch {}
 
 async function buildEarth() {
   if (!canvas || !window.WebGLRenderingContext) return;
   try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-    const renderer = new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
-    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    const renderer = new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, canvas.clientWidth/canvas.clientHeight, .1, 100);
-    camera.position.z = 3.25;
-    scene.add(new THREE.AmbientLight(0x9cc9e5, 1.45));
-    const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-3,2,4); scene.add(sun);
+    const camera = new THREE.PerspectiveCamera(31, 1, .1, 100); camera.position.set(0,.05,3.05);
+    scene.add(new THREE.AmbientLight(0x91b7d1, .52));
+    const sun = new THREE.DirectionalLight(0xfff2d7, 3.1); sun.position.set(-4,2.5,5); scene.add(sun);
+    const rim = new THREE.DirectionalLight(0x3e9bd0, 1.2); rim.position.set(3,-1,-4); scene.add(rim);
     const earthGroup = new THREE.Group(); scene.add(earthGroup);
-    const loader = new THREE.TextureLoader();
-    const texture = await new Promise((resolve,reject)=>loader.load('https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/earth_atmos_2048.jpg',resolve,undefined,reject));
-    texture.colorSpace = THREE.SRGBColorSpace;
-    const earth = new THREE.Mesh(new THREE.SphereGeometry(1,64,64),new THREE.MeshPhongMaterial({map:texture,specular:new THREE.Color(0x24445b),shininess:12}));
-    earthGroup.add(earth);
-    const atmosphere = new THREE.Mesh(new THREE.SphereGeometry(1.035,64,64),new THREE.MeshBasicMaterial({color:0x5dbce8,transparent:true,opacity:.12,side:THREE.BackSide}));
-    earthGroup.add(atmosphere);
-    const orbit = new THREE.Mesh(new THREE.TorusGeometry(1.28,.003,6,160),new THREE.MeshBasicMaterial({color:0x9bd7ee,transparent:true,opacity:.55}));
-    orbit.rotation.set(.8,.2,.48); earthGroup.add(orbit);
-    // A small satellite model on an inclined orbit.
-    const satellite = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(.09,.065,.065),new THREE.MeshStandardMaterial({color:0xd7c28b,metalness:.65,roughness:.3})); satellite.add(body);
-    const panelMat = new THREE.MeshStandardMaterial({color:0x27638b,metalness:.55,roughness:.35,emissive:0x09243d});
-    for (const side of [-1,1]) { const panel=new THREE.Mesh(new THREE.BoxGeometry(.19,.012,.09),panelMat); panel.position.x=side*.15; satellite.add(panel); }
-    scene.add(satellite);
-    // Small distant stars.
-    const starGeo=new THREE.BufferGeometry(); const starCount=650; const positions=new Float32Array(starCount*3);
-    for(let i=0;i<starCount;i++){const radius=5+Math.random()*12;const theta=Math.random()*Math.PI*2;const phi=Math.acos(2*Math.random()-1);positions[i*3]=radius*Math.sin(phi)*Math.cos(theta);positions[i*3+1]=radius*Math.sin(phi)*Math.sin(theta);positions[i*3+2]=radius*Math.cos(phi);}
-    starGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
-    const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xd8eaf5,size:.018,transparent:true,opacity:.75}));scene.add(stars);
-    const clock=new THREE.Clock();
+    const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+    const loadTexture = url => new Promise((resolve,reject)=>loader.load(url,resolve,undefined,reject));
+    const base='https://unpkg.com/three-globe/example/img/';
+    const [day, bump, night, clouds] = await Promise.all([
+      loadTexture(base+'earth-blue-marble.jpg'),
+      loadTexture(base+'earth-topology.png').catch(()=>null),
+      loadTexture(base+'earth-night.jpg').catch(()=>null),
+      loadTexture(base+'earth-clouds.png').catch(()=>null)
+    ]);
+    day.colorSpace=THREE.SRGBColorSpace;
+    const earthMat = new THREE.MeshPhongMaterial({map:day,bumpMap:bump||null,bumpScale:.018,specular:new THREE.Color(0x314c62),shininess:17});
+    const earth = new THREE.Mesh(new THREE.SphereGeometry(1,112,112),earthMat); earthGroup.add(earth);
+    if(night){night.colorSpace=THREE.SRGBColorSpace;const nightMesh=new THREE.Mesh(new THREE.SphereGeometry(1.001,96,96),new THREE.MeshBasicMaterial({map:night,transparent:true,opacity:.26,blending:THREE.AdditiveBlending}));earthGroup.add(nightMesh);}
+    if(clouds){const cloudMesh=new THREE.Mesh(new THREE.SphereGeometry(1.008,96,96),new THREE.MeshPhongMaterial({map:clouds,transparent:true,opacity:.22,depthWrite:false}));earthGroup.add(cloudMesh);}
+    const atmosphere = new THREE.Mesh(new THREE.SphereGeometry(1.045,96,96),new THREE.ShaderMaterial({vertexShader:`varying vec3 vNormal; void main(){vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,fragmentShader:`varying vec3 vNormal; void main(){float i=pow(0.72-max(dot(vNormal,vec3(0.0,0.0,1.0)),0.0),3.0);gl_FragColor=vec4(0.16,0.53,0.82,i*0.72);}`,transparent:true,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}));earthGroup.add(atmosphere);
+
+    // Fine orbital track, with a gold telemetry marker.
+    const orbitCurve = new THREE.EllipseCurve(0,0,1.43,.54,0,Math.PI*2,false,0);
+    const orbitPoints=orbitCurve.getPoints(220).map(p=>new THREE.Vector3(p.x,p.y,0));
+    const orbitLine=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(orbitPoints),new THREE.LineBasicMaterial({color:0x8dbbd4,transparent:true,opacity:.3}));
+    orbitLine.rotation.set(.72,.12,-.28);scene.add(orbitLine);
+
+    // Detailed low-poly satellite: gold bus, antenna, instrument and twin blue solar arrays.
+    const sat = new THREE.Group();
+    const gold = new THREE.MeshStandardMaterial({color:0xb7a16c,metalness:.82,roughness:.28});
+    const dark = new THREE.MeshStandardMaterial({color:0x182c3c,metalness:.65,roughness:.35});
+    const panel = new THREE.MeshStandardMaterial({color:0x153e68,metalness:.65,roughness:.27,emissive:0x071a32});
+    const frame = new THREE.MeshStandardMaterial({color:0xc1c9ce,metalness:.85,roughness:.25});
+    const bus = new THREE.Mesh(new THREE.BoxGeometry(.16,.13,.14),gold);sat.add(bus);
+    const instrument = new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.11,16),dark);instrument.rotation.z=Math.PI/2;instrument.position.z=.085;sat.add(instrument);
+    const dish = new THREE.Mesh(new THREE.SphereGeometry(.065,24,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xc9d0d5,metalness:.8,roughness:.2,side:THREE.DoubleSide}));dish.position.set(0,.105,.02);dish.rotation.x=Math.PI;sat.add(dish);
+    for(const side of [-1,1]){
+      const boom=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.28,8),frame);boom.rotation.z=Math.PI/2;boom.position.x=side*.22;sat.add(boom);
+      const wing=new THREE.Group();wing.position.x=side*.38;
+      const basePanel=new THREE.Mesh(new THREE.BoxGeometry(.31,.012,.19),panel);wing.add(basePanel);
+      for(let i=-2;i<=2;i++){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.003,.014,.19),frame);stripe.position.x=i*.052;wing.add(stripe);}
+      const cross=new THREE.Mesh(new THREE.BoxGeometry(.31,.014,.004),frame);cross.position.z=.07;wing.add(cross);sat.add(wing);
+    }
+    const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.16,8),frame);antenna.position.y=.14;sat.add(antenna);
+    sat.scale.setScalar(1.22);scene.add(sat);
+    const starsGeo=new THREE.BufferGeometry(),count=1400,positions=new Float32Array(count*3);
+    for(let i=0;i<count;i++){const r=7+Math.random()*17,t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1);positions[i*3]=r*Math.sin(p)*Math.cos(t);positions[i*3+1]=r*Math.sin(p)*Math.sin(t);positions[i*3+2]=r*Math.cos(p);}
+    starsGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));scene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0xdcebf4,size:.012,transparent:true,opacity:.72,sizeAttenuation:true})));
+
+    let pointerX=0,pointerY=0,targetX=0,targetY=0;
+    earthButton?.addEventListener('pointermove',e=>{const r=earthButton.getBoundingClientRect();targetX=((e.clientX-r.left)/r.width-.5)*.28;targetY=((e.clientY-r.top)/r.height-.5)*.16;});
+    earthButton?.addEventListener('pointerleave',()=>{targetX=0;targetY=0;});
     function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-    const observer=new ResizeObserver(resize);observer.observe(canvas);
-    function animate(){if(!document.hidden){const t=clock.getElapsedTime();if(!reduceMotion){earth.rotation.y=t*.11;earthGroup.rotation.y=Math.sin(t*.13)*.08;stars.rotation.y=t*.003;satellite.position.set(Math.cos(t*.38)*1.38,Math.sin(t*.38)*.46,Math.sin(t*.38)*.45);satellite.lookAt(0,0,0);}renderer.render(scene,camera);}requestAnimationFrame(animate);}
-    earthButton?.classList.add('webgl-ready'); animate();
-  } catch (error) { console.info('3D Earth fallback active:', error); }
+    const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
+    const clock=new THREE.Clock();
+    function animate(){if(!document.hidden){const t=clock.getElapsedTime();if(!reduceMotion){pointerX+=(targetX-pointerX)*.025;pointerY+=(targetY-pointerY)*.025;earth.rotation.y=t*.035+pointerX;earth.rotation.x=pointerY;earthGroup.rotation.y=Math.sin(t*.08)*.035;orbitLine.rotation.z=-.28+Math.sin(t*.12)*.025;const a=t*.25;sat.position.set(Math.cos(a)*1.48,Math.sin(a)*.56,Math.sin(a)*.35);sat.rotation.set(.22,0,-a*.55);sat.lookAt(0,0,0);starsGeo.attributes.position.needsUpdate=false;}renderer.render(scene,camera);}requestAnimationFrame(animate);}
+    earthButton?.classList.add('webgl-ready');animate();
+  } catch (error) { console.info('Earth WebGL unavailable; using photographic Earth fallback.',error); }
 }
 buildEarth();
