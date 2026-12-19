@@ -1,8 +1,26 @@
-CodeX Earth entrance correction
+var U = "CodeX" — Earth entrance correction
 
-Upload these two files to the ROOT of your existing GitHub repository:
-- space.js (replace the existing file)
-- styles.css (replace the existing file)
+This is a two-file patch for your EXISTING GitHub Pages repository.
 
-Do not delete or replace your assets folder or other website files.
-Commit the changes to the main branch. After GitHub Pages finishes deploying, open the website in a private/incognito tab or clear the browser cache to see the updated entrance.
+Replace only these two files in the repository root:
+  1. space.js
+  2. styles.css
+
+Do NOT delete or replace index.html, config.js, script.js, navigation.js, assets/, or your Google Forms files.
+
+GitHub upload steps:
+1. Open sibajid683-dotcom / var_u_codex-training.
+2. Open space.js, choose Edit (pencil), replace all its contents with the supplied space.js, and commit to main.
+3. Repeat for styles.css using the supplied styles.css.
+4. Wait for the GitHub Pages deployment to finish.
+5. On desktop and phone, open the site in a private/incognito tab or clear the cached page before testing.
+
+What this patch changes:
+- Satellite remains in front of the Earth; its path never passes through or behind the globe.
+- Satellite orbit and decorative tracks are reduced to fit inside the render area.
+- Earth rotation is slow and steady, without pointer wobble or group oscillation.
+- Camera framing leaves room around the full globe and satellite.
+- Mobile entrance uses viewport-height-aware sizing and safe-area spacing.
+- Launch transition is a softer fade and controlled zoom.
+
+The existing homepage, course information, forms, instructor details, certificate section and image assets are not changed.
