@@ -1,0 +1,8 @@
+CodeX Earth entrance correction
+
+Upload these two files to the ROOT of your existing GitHub repository:
+- space.js (replace the existing file)
+- styles.css (replace the existing file)
+
+Do not delete or replace your assets folder or other website files.
+Commit the changes to the main branch. After GitHub Pages finishes deploying, open the website in a private/incognito tab or clear the browser cache to see the updated entrance.

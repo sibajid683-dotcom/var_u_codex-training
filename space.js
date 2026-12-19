@@ -35,10 +35,10 @@ async function buildEarth() {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(31, 1, .1, 100); camera.position.set(0,.05,3.05);
-    scene.add(new THREE.AmbientLight(0x91b7d1, .52));
-    const sun = new THREE.DirectionalLight(0xfff2d7, 3.1); sun.position.set(-4,2.5,5); scene.add(sun);
-    const rim = new THREE.DirectionalLight(0x3e9bd0, 1.2); rim.position.set(3,-1,-4); scene.add(rim);
+    const camera = new THREE.PerspectiveCamera(36, 1, .1, 100); camera.position.set(0,.02,3.85);
+    scene.add(new THREE.AmbientLight(0x9bb0bf, .30));
+    const sun = new THREE.DirectionalLight(0xfff1dc, 2.35); sun.position.set(-4,2.5,5); scene.add(sun);
+    const rim = new THREE.DirectionalLight(0x6ca7c7, .72); rim.position.set(3,-1,-4); scene.add(rim);
     const earthGroup = new THREE.Group(); scene.add(earthGroup);
     const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
     const loadTexture = url => new Promise((resolve,reject)=>loader.load(url,resolve,undefined,reject));
@@ -53,7 +53,7 @@ async function buildEarth() {
     const earthMat = new THREE.MeshPhongMaterial({map:day,bumpMap:bump||null,bumpScale:.018,specular:new THREE.Color(0x314c62),shininess:17});
     const earth = new THREE.Mesh(new THREE.SphereGeometry(1,112,112),earthMat); earthGroup.add(earth);
     if(night){night.colorSpace=THREE.SRGBColorSpace;const nightMesh=new THREE.Mesh(new THREE.SphereGeometry(1.001,96,96),new THREE.MeshBasicMaterial({map:night,transparent:true,opacity:.26,blending:THREE.AdditiveBlending}));earthGroup.add(nightMesh);}
-    if(clouds){const cloudMesh=new THREE.Mesh(new THREE.SphereGeometry(1.008,96,96),new THREE.MeshPhongMaterial({map:clouds,transparent:true,opacity:.22,depthWrite:false}));earthGroup.add(cloudMesh);}
+    if(clouds){const cloudMesh=new THREE.Mesh(new THREE.SphereGeometry(1.008,96,96),new THREE.MeshPhongMaterial({map:clouds,transparent:true,opacity:.34,depthWrite:false}));earthGroup.add(cloudMesh);}
     const atmosphere = new THREE.Mesh(new THREE.SphereGeometry(1.045,96,96),new THREE.ShaderMaterial({vertexShader:`varying vec3 vNormal; void main(){vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,fragmentShader:`varying vec3 vNormal; void main(){float i=pow(0.72-max(dot(vNormal,vec3(0.0,0.0,1.0)),0.0),3.0);gl_FragColor=vec4(0.16,0.53,0.82,i*0.72);}`,transparent:true,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}));earthGroup.add(atmosphere);
 
     // Fine orbital track, with a gold telemetry marker.
@@ -79,7 +79,7 @@ async function buildEarth() {
       const cross=new THREE.Mesh(new THREE.BoxGeometry(.31,.014,.004),frame);cross.position.z=.07;wing.add(cross);sat.add(wing);
     }
     const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.003,.003,.16,8),frame);antenna.position.y=.14;sat.add(antenna);
-    sat.scale.setScalar(1.22);scene.add(sat);
+    sat.scale.setScalar(1.85);scene.add(sat);
     const starsGeo=new THREE.BufferGeometry(),count=1400,positions=new Float32Array(count*3);
     for(let i=0;i<count;i++){const r=7+Math.random()*17,t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1);positions[i*3]=r*Math.sin(p)*Math.cos(t);positions[i*3+1]=r*Math.sin(p)*Math.sin(t);positions[i*3+2]=r*Math.cos(p);}
     starsGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));scene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0xdcebf4,size:.012,transparent:true,opacity:.72,sizeAttenuation:true})));
@@ -90,7 +90,7 @@ async function buildEarth() {
     function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
     const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
     const clock=new THREE.Clock();
-    function animate(){if(!document.hidden){const t=clock.getElapsedTime();if(!reduceMotion){pointerX+=(targetX-pointerX)*.025;pointerY+=(targetY-pointerY)*.025;earth.rotation.y=t*.035+pointerX;earth.rotation.x=pointerY;earthGroup.rotation.y=Math.sin(t*.08)*.035;orbitLine.rotation.z=-.28+Math.sin(t*.12)*.025;const a=t*.25;sat.position.set(Math.cos(a)*1.48,Math.sin(a)*.56,Math.sin(a)*.35);sat.rotation.set(.22,0,-a*.55);sat.lookAt(0,0,0);starsGeo.attributes.position.needsUpdate=false;}renderer.render(scene,camera);}requestAnimationFrame(animate);}
+    function animate(){if(!document.hidden){const t=clock.getElapsedTime();if(!reduceMotion){pointerX+=(targetX-pointerX)*.025;pointerY+=(targetY-pointerY)*.025;earth.rotation.y=t*.035+pointerX;earth.rotation.x=pointerY;earthGroup.rotation.y=Math.sin(t*.08)*.035;orbitLine.rotation.z=-.28+Math.sin(t*.12)*.025;const a=t*.20;sat.position.set(Math.cos(a)*1.43,Math.sin(a)*.62,Math.sin(a)*.42);sat.rotation.set(.22,0,-a*.55);sat.lookAt(0,0,0);starsGeo.attributes.position.needsUpdate=false;}renderer.render(scene,camera);}requestAnimationFrame(animate);}
     earthButton?.classList.add('webgl-ready');animate();
   } catch (error) { console.info('Earth WebGL unavailable; using photographic Earth fallback.',error); }
 }
