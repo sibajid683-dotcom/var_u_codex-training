@@ -82,9 +82,16 @@ async function buildEarth() {
     rimLight.position.set(3, -1, -4);
     scene.add(rimLight);
 
-    const earthGroup = new THREE.Group();
-    earthGroup.scale.setScalar(1.08);
-    scene.add(earthGroup);
+    // Keep Earth's real axial inclination separate from its daily spin.
+    // The fixed parent supplies the 23.44° obliquity; the child spins around
+    // its own north–south axis so the planet does not tumble pole-over-pole.
+    const axialFrame = new THREE.Group();
+    axialFrame.rotation.z = THREE.MathUtils.degToRad(-23.44);
+    axialFrame.scale.setScalar(1.08);
+    scene.add(axialFrame);
+
+    const earthSpin = new THREE.Group();
+    axialFrame.add(earthSpin);
 
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin('anonymous');
@@ -108,7 +115,7 @@ async function buildEarth() {
       shininess: 11
     });
     const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 128), earthMaterial);
-    earthGroup.add(earth);
+    earthSpin.add(earth);
 
     if (night) {
       night.colorSpace = THREE.SRGBColorSpace;
@@ -116,7 +123,7 @@ async function buildEarth() {
         new THREE.SphereGeometry(1.002, 96, 96),
         new THREE.MeshBasicMaterial({ map: night, transparent: true, opacity: 0.16 })
       );
-      earthGroup.add(nightSide);
+      earthSpin.add(nightSide);
     }
 
     if (clouds) {
@@ -124,7 +131,7 @@ async function buildEarth() {
         new THREE.SphereGeometry(1.009, 96, 96),
         new THREE.MeshPhongMaterial({ map: clouds, transparent: true, opacity: 0.2, depthWrite: false })
       );
-      earthGroup.add(cloudLayer);
+      earthSpin.add(cloudLayer);
     }
 
     const atmosphere = new THREE.Mesh(
@@ -138,7 +145,7 @@ async function buildEarth() {
         depthWrite: false
       })
     );
-    earthGroup.add(atmosphere);
+    earthSpin.add(atmosphere);
 
     // The orbit is deliberately kept inside the render frame and in front of
     // the Earth. No negative/behind-Earth z values are used for the satellite.
@@ -240,8 +247,10 @@ async function buildEarth() {
       if (!document.hidden) {
         const elapsed = clock.getElapsedTime();
         if (!reduceMotion) {
-          // Slow, steady west-to-east rotation; no wobble or pointer-driven spin.
-          earth.rotation.y = -elapsed * 0.0022;
+          // West-to-east rotation around the tilted north–south axis.
+          // The fixed axialFrame preserves the 23.44° inclination while this
+          // child group performs the globe's spin.
+          earthSpin.rotation.y = -elapsed * 0.12;
 
           // A continuous, visible orbit entirely in front of the globe.
           const angle = 0.42 + elapsed * 0.1;
