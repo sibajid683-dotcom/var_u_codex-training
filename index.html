@@ -35,26 +35,33 @@
 <body class="intro-active">
 <div class="space-intro" id="spaceIntro" aria-label="var U CodeX cinematic Earth entrance">
   <div class="space-stars" aria-hidden="true"></div>
-  <div class="intro-topline"><a class="intro-brand" href="#home">var U = <b>"CodeX"</b></a><span class="intro-status"><i></i> EARTH OBSERVATION MISSION · 001</span></div>
+  <div class="intro-topline"><a class="intro-brand" href="#home">var U = <b>"CodeX"</b></a><span class="intro-status"><i></i> GEOSPATIAL INTELLIGENCE SYSTEM · 001</span></div>
   <div class="intro-center">
     <div class="intro-copy-block">
-      <p class="intro-kicker">A NEW WAY TO EXPLORE GEOGRAPHY</p>
-      <h1>Explore beyond<br><em>the ordinary.</em></h1>
-      <p class="intro-subtitle">Programming · Earth observation · Geospatial science</p>
-      <div class="intro-mission-note"><span class="mission-line"></span><span>FROM ORBIT TO INSIGHT</span></div>
+      <p class="intro-kicker">A NEW WAY TO READ THE PLANET</p>
+      <h1>See patterns.<br><em>Decode the Earth.</em></h1>
+      <p class="intro-subtitle">Programming · Remote sensing · GIS · Earth observation</p>
+      <div class="intro-mission-note"><span class="mission-line"></span><span>FROM PIXELS TO KNOWLEDGE</span></div>
       <button class="launch-button" id="launchMission" type="button">Enter the CodeX universe <span>↗</span></button>
     </div>
-    <button class="earth-stage" id="earthEnter" type="button" aria-label="Touch the Earth to enter the CodeX website">
-      <span class="earth-glow" aria-hidden="true"></span>
-      <span class="earth-fallback" aria-hidden="true"><img src="https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg" alt=""></span>
-      <canvas id="earthCanvas" aria-hidden="true"></canvas>
-      <span class="earth-atmosphere" aria-hidden="true"></span>
-      <span class="earth-orbit orbit-one" aria-hidden="true"></span><span class="earth-orbit orbit-two" aria-hidden="true"></span>
-      <span class="satellite-label"><i></i> ORBITAL IMAGING UNIT</span>
-      <span class="earth-hint"><span class="pulse-dot"></span> TOUCH THE EARTH TO ENTER</span>
+    <button class="geo-stage" id="earthEnter" type="button" aria-label="Explore the CodeX geospatial intelligence interface">
+      <span class="geo-stage-glow" aria-hidden="true"></span>
+      <span class="geo-panel geo-panel-back" aria-hidden="true"><span class="geo-panel-label">ELEVATION MODEL</span><span class="geo-mini-bars"></span></span>
+      <span class="geo-panel geo-panel-front" aria-hidden="true">
+        <span class="geo-panel-top"><b>GEO / 01</b><span>LIVE DATA VIEW</span></span>
+        <span class="geo-map">
+          <span class="geo-contours contour-a"></span><span class="geo-contours contour-b"></span><span class="geo-contours contour-c"></span>
+          <span class="geo-river"></span><span class="geo-scan"></span><span class="geo-target target-a"></span><span class="geo-target target-b"></span>
+          <span class="geo-satellite"><i></i><b></b><i></i></span>
+        </span>
+        <span class="geo-panel-bottom"><span>23° N · 87° E</span><span>RASTER / VECTOR / DEM</span></span>
+      </span>
+      <span class="geo-data-chip chip-one"><i></i> SENTINEL-2</span>
+      <span class="geo-data-chip chip-two"><i></i> TERRAIN ANALYSIS</span>
+      <span class="geo-hint"><span class="pulse-dot"></span> TOUCH TO EXPLORE</span>
     </button>
   </div>
-  <div class="intro-coordinates" aria-hidden="true"><span>MISSION / GEO-01</span><span>LAT 27° 59′ N · LON 86° 55′ E</span><span>LIVE ORBITAL VIEW</span></div>
+  <div class="intro-coordinates" aria-hidden="true"><span>MISSION / GEO-01</span><span>REMOTE SENSING · GIS · DATA SCIENCE</span><span>TURN DATA INTO INSIGHT</span></div>
   <div class="intro-bottom"><span>LEARN THE TOOLS. UNDERSTAND THE EARTH.</span><button id="skipIntro" type="button">Skip intro <span>→</span></button></div>
   <div class="launch-flash" aria-hidden="true"></div>
 </div>
