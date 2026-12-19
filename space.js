@@ -82,11 +82,12 @@ async function buildEarth() {
     rimLight.position.set(3, -1, -4);
     scene.add(rimLight);
 
-    // Keep Earth's real axial inclination separate from its daily spin.
-    // The fixed parent supplies the 23.44° obliquity; the child spins around
-    // its own north–south axis so the planet does not tumble pole-over-pole.
+    // Keep the spin axis stable in space and separate it from the globe's spin.
+    // The 23.44° obliquity is tilted mostly into depth (about the camera's
+    // horizontal axis), so the visible continents travel predominantly
+    // west-to-east across the screen instead of appearing to roll pole-over-pole.
     const axialFrame = new THREE.Group();
-    axialFrame.rotation.z = THREE.MathUtils.degToRad(-23.44);
+    axialFrame.rotation.x = THREE.MathUtils.degToRad(23.44);
     axialFrame.scale.setScalar(1.08);
     scene.add(axialFrame);
 
@@ -247,10 +248,9 @@ async function buildEarth() {
       if (!document.hidden) {
         const elapsed = clock.getElapsedTime();
         if (!reduceMotion) {
-          // West-to-east rotation around the tilted north–south axis.
-          // The fixed axialFrame preserves the 23.44° inclination while this
-          // child group performs the globe's spin.
-          earthSpin.rotation.y = -elapsed * 0.12;
+          // West-to-east spin around the fixed tilted north–south axis.
+          // A restrained cinematic rate keeps the geography readable.
+          earthSpin.rotation.y = -elapsed * 0.045;
 
           // A continuous, visible orbit entirely in front of the globe.
           const angle = 0.42 + elapsed * 0.1;
