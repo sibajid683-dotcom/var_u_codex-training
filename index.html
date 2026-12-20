@@ -84,6 +84,7 @@
     <div class="hero-actions">
       <a class="btn btn-gold" href="#courses">Explore courses <span>↗</span></a>
       <a class="btn btn-outline" href="https://forms.gle/5FwZUkMJnGCf7vWj6" target="_blank" rel="noopener">Student registration</a>
+      <button class="btn btn-benefits" id="openBenefits" type="button">What you’ll achieve <span>✦</span></button>
     </div>
     <p class="founder-line">Founded and instructed by <strong>Sibaji Das</strong></p>
   </div>
@@ -95,6 +96,7 @@
   <div class="section-heading"><p class="eyebrow">ABOUT var U = "CodeX"</p><h2>Technology for<br><em>geographic thinking.</em></h2></div>
   <div class="intro-copy">
     <p>var U = "CodeX" is an independent online training initiative founded and led by Sibaji Das. The programme introduces learners to programming and geospatial thinking through live online instruction, guided exercises, freely accessible web platforms and practical datasets.</p>
+    <p class="device-note"><strong>No compulsory laptop or desktop required.</strong> You can join classes and complete many course activities using your smartphone and an internet connection. A larger screen can be helpful for some detailed mapping tasks, but it is not a compulsory entry requirement.</p>
     <div class="stat-row"><div><strong>5–15</strong><span>Students per batch</span></div><div><strong>4</strong><span>Classes per month</span></div><div><strong>2–3 hrs</strong><span>Per live class</span></div></div>
   </div>
 </section>
@@ -248,6 +250,22 @@
   <div class="contact-panel"><div><small>FOUNDER &amp; INDEPENDENT INSTRUCTOR</small><h3>Sibaji Das</h3><p>For course details, batch availability, admission and payment queries.</p></div><a class="email-link" href="mailto:varucodex@gmail.com">varucodex@gmail.com <span>↗</span></a></div>
 </section>
 </main>
+<div class="benefits-overlay" id="benefitsOverlay" aria-hidden="true">
+  <div class="benefits-backdrop" data-close-benefits></div>
+  <section class="benefits-dialog" role="dialog" aria-modal="true" aria-labelledby="benefitsTitle" tabindex="-1">
+    <button class="benefits-close" id="closeBenefits" type="button" aria-label="Close benefits">×</button>
+    <p class="eyebrow">YOUR NEXT STEP STARTS HERE</p>
+    <h2 id="benefitsTitle">Learn skills. Build evidence. <em>Move forward.</em></h2>
+    <p class="benefits-intro">Complete the course and turn your learning into practical outcomes you can share.</p>
+    <div class="benefits-grid">
+      <article class="benefit-card benefit-card-one"><span class="benefit-icon">✦</span><p class="benefit-index">01 / RECOGNITION</p><h3>Course completion certificate</h3><p>Receive a CodeX certificate after successfully completing the course requirements and practical work.</p><span class="benefit-foot">A record of your learning</span></article>
+      <article class="benefit-card benefit-card-two"><span class="benefit-icon">⌁</span><p class="benefit-index">02 / RESEARCH EXPERIENCE</p><h3>Free research-paper opportunity</h3><p>After course completion, get an opportunity to develop a research paper with guidance at no additional course fee. Your name will appear as an author only when your actual contribution meets accepted academic authorship standards. Publication is subject to research quality and journal review.</p><span class="benefit-foot">Learn to turn analysis into research</span></article>
+      <article class="benefit-card benefit-card-three"><span class="benefit-icon">◉</span><p class="benefit-index">03 / ACCESS</p><h3>Learn with your smartphone</h3><p>No compulsory laptop or desktop. Join classes and practise many workflows using a smartphone and internet access.</p><span class="benefit-foot">Start with the device you have</span></article>
+    </div>
+    <p class="benefits-note">CodeX is an independent training initiative. Its course certificate is not a university degree or government-accredited qualification.</p>
+    <button class="benefits-done" id="benefitsDone" type="button">Back to the website <span>↗</span></button>
+  </section>
+</div>
 <div id="routeLayer" class="route-layer" aria-live="polite" aria-hidden="true"></div>
 <aside class="disclosure"><strong>Important status disclosure</strong><p>var U = "CodeX" is an independent training initiative. Its own certificates document course completion and/or practical assessment. They are not university degrees, academic credits, government qualifications or certificates accredited or approved by UGC, AICTE, NSDC or any government authority. No such affiliation or accreditation is claimed.</p></aside>
 <footer><a class="footer-logo" href="#home">var U = <b>"CodeX"</b></a><span>© <span id="year"></span> var U = "CodeX" · Independent online training initiative · India</span><a href="mailto:varucodex@gmail.com">Contact</a><button class="replay-intro" id="replayIntro" type="button">Replay Earth intro ↗</button></footer>
