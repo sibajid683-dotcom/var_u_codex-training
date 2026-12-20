@@ -23,3 +23,33 @@ document.getElementById("verifyForm").addEventListener("submit", async event => 
   try { const response = await fetch(config.certificateVerificationApiUrl + "?id=" + encodeURIComponent(id)); if (!response.ok) throw new Error(); const data = await response.json(); result.textContent = data.message || (data.valid ? "Certificate record found." : "No matching certificate record was found."); }
   catch { result.textContent = "The verification service could not be reached. Please contact varucodex@gmail.com."; }
 });
+
+
+/* Accessible student-benefits overlay */
+(() => {
+  const overlay = document.getElementById("benefitsOverlay");
+  const openButton = document.getElementById("openBenefits");
+  const closeButton = document.getElementById("closeBenefits");
+  const doneButton = document.getElementById("benefitsDone");
+  if (!overlay || !openButton || !closeButton || !doneButton) return;
+  let previousFocus = null;
+  const close = () => {
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("benefits-open");
+    if (previousFocus) previousFocus.focus();
+  };
+  openButton.addEventListener("click", () => {
+    previousFocus = document.activeElement;
+    overlay.classList.add("is-open");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("benefits-open");
+    closeButton.focus();
+  });
+  closeButton.addEventListener("click", close);
+  doneButton.addEventListener("click", close);
+  overlay.querySelectorAll("[data-close-benefits]").forEach(el => el.addEventListener("click", close));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && overlay.classList.contains("is-open")) close();
+  });
+})();
