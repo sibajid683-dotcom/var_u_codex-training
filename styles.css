@@ -280,3 +280,34 @@ body.route-open{overflow:hidden;}
 @media(max-width:850px){.geo-stage{width:min(76vw,500px);height:min(76vw,500px);min-width:280px;min-height:280px;margin-top:-8px}}
 @media(max-width:600px){.geo-stage{width:94vw;height:94vw;min-width:0;min-height:0;margin-top:-2px}.geo-panel-front{width:76%;height:65%}.geo-panel-back{width:66%;height:58%}.geo-data-chip{font-size:6px;padding:7px 8px}.geo-hint{font-size:7px;bottom:7%}}
 @media(prefers-reduced-motion:reduce){.geo-panel-front,.geo-scan,.geo-satellite{animation:none!important}.space-intro.launching .geo-stage{animation:none!important}}
+
+
+/* Student outcomes and benefits overlay */
+.btn-benefits{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.42)}
+.btn-benefits:hover{background:rgba(255,255,255,.18)}
+.device-note{margin-top:22px!important;padding:17px 19px;border-left:3px solid #d6b451;background:#f2f0e9;border-radius:0 8px 8px 0;color:#405667!important;font-size:15px!important}
+.device-note strong{color:#102a40}
+.benefits-overlay{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;pointer-events:none;perspective:1400px;transition:opacity .38s ease,visibility .38s ease}
+.benefits-overlay.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.benefits-backdrop{position:absolute;inset:0;background:rgba(2,12,23,.78);backdrop-filter:blur(12px)}
+.benefits-dialog{position:relative;width:min(1080px,100%);max-height:min(92vh,900px);overflow:auto;padding:clamp(26px,4vw,52px);border:1px solid rgba(160,202,220,.22);border-radius:20px;background:radial-gradient(ellipse at 90% 0%,rgba(46,112,143,.28),transparent 38%),linear-gradient(145deg,#102c43,#071827 72%);color:#f5f8fa;box-shadow:0 35px 100px rgba(0,0,0,.55);transform:rotateX(7deg) translateY(32px) scale(.96);opacity:0;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .45s ease;transform-origin:50% 80%}
+.benefits-overlay.is-open .benefits-dialog{transform:rotateX(0) translateY(0) scale(1);opacity:1}
+.benefits-close{position:absolute;right:18px;top:14px;width:42px;height:42px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.07);color:#fff;font-size:27px;line-height:1;cursor:pointer}
+.benefits-dialog>.eyebrow{color:#e6c66b}
+.benefits-dialog h2{max-width:760px;margin:8px 50px 12px 0;color:#fff;font:700 clamp(30px,4.5vw,48px)/1.08 "Space Grotesk",sans-serif}
+.benefits-dialog h2 em{color:#efc85d;font-style:normal}
+.benefits-intro{max-width:650px;color:#b8cad5;margin:0 0 28px}
+.benefits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.benefit-card{position:relative;min-height:285px;padding:23px 21px 20px;border:1px solid rgba(151,199,220,.23);border-radius:14px;background:linear-gradient(155deg,rgba(24,64,88,.94),rgba(8,29,46,.96));box-shadow:0 18px 38px rgba(0,0,0,.22);transform:translateY(18px) rotateX(5deg);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
+.benefits-overlay.is-open .benefit-card{transform:translateY(0) rotateX(0);opacity:1}
+.benefits-overlay.is-open .benefit-card-two{transition-delay:.09s}.benefits-overlay.is-open .benefit-card-three{transition-delay:.18s}
+.benefit-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:rgba(239,200,93,.13);color:#efc85d;font-size:23px}
+.benefit-index{margin:18px 0 8px;color:#9eb8c8;font-size:9px;font-weight:800;letter-spacing:.16em}
+.benefit-card h3{margin:0 0 10px;color:#fff;font:700 19px/1.2 "Space Grotesk",sans-serif}
+.benefit-card>p:not(.benefit-index){color:#c4d2da;font-size:13px;line-height:1.65;margin:0 0 18px}
+.benefit-foot{display:block;margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);color:#efcf78;font-size:10px;font-weight:700;letter-spacing:.04em}
+.benefits-note{margin:20px 0 14px;color:#9fb4c2;font-size:11px;line-height:1.5}
+.benefits-done{padding:12px 18px;border:0;border-radius:6px;background:#efc85d;color:#102a40;font-weight:800;cursor:pointer}
+body.benefits-open{overflow:hidden}
+@media(max-width:760px){.benefits-overlay{padding:10px}.benefits-dialog{max-height:94vh;padding:25px 18px 20px;border-radius:15px}.benefits-dialog h2{font-size:32px;margin-right:42px}.benefits-grid{grid-template-columns:1fr;gap:11px}.benefit-card{min-height:0;padding:17px}.benefit-index{margin-top:12px}.benefit-card h3{font-size:17px}.benefits-intro{font-size:13px;margin-bottom:18px}.benefits-close{right:12px;top:10px;width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.benefits-overlay,.benefits-dialog,.benefit-card{transition:none!important;transform:none!important}.benefits-overlay.is-open .benefit-card{opacity:1}}
