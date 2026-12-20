@@ -18,7 +18,7 @@
 - Foundation: 3 months, 12 live online classes, ₹1,000 per month.
 - Comprehensive: 6 months, 24 live online classes, ₹1,000 per month.
 - Four classes per month, approximately 2–3 hours per class.
-- Curriculum uses browser-based Google Earth Web, Google Earth Engine and Google Colab wherever possible.
+- Curriculum uses accessible browser-based geospatial and coding platforms wherever possible.
 - Google Earth Pro is mentioned as optional because it is a free desktop application and requires installation.
 - QGIS, ArcGIS, ERDAS and other desktop GIS software are not included as required course tools. The instructor's technical-knowledge profile is retained as supplied.
 
