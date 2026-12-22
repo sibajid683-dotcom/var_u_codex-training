@@ -8,7 +8,7 @@
 ## Prepare the private register
 1. Upload the workbook to your Google Drive and open it in Google Sheets.
 2. Keep the spreadsheet private. Do not publish the sheet or share it publicly.
-3. Keep the sheet tab named `Certificates` and preserve the exact header row.
+3. Keep the sheet tab named `Certificates` and preserve the exact header row.\n4. In Apps Script, select `setupRegister` and click Run once. Authorise it; this stores the spreadsheet ID in Script Properties.\n5. Keep the spreadsheet private.
 4. Add only approved/issued records. Set Status to `VALID` only after the certificate is actually issued.
 5. Use `PENDING` before issue and `REVOKED` only when a previously issued certificate is withdrawn.
 6. Do not add phone numbers, email addresses, payment details or home addresses to the public lookup columns.
