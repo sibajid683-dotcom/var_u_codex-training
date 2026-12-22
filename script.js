@@ -59,11 +59,11 @@ document.getElementById("verifyForm").addEventListener("submit", async event => 
   try {
     const data = await codexLookupCertificate(config.certificateVerificationApiUrl, id);
     if (data.status === "VALID" && data.valid) {
-      result.textContent = "VALID CERTIFICATE\\nStudent: " + data.studentName +
-        "\\nCourse: " + data.courseName + "\\nIssue date: " + data.issueDate +
-        "\\nCertificate ID: " + data.certificateId + '\\nIssuer: var U = "CodeX"';
+      result.textContent = "VALID CERTIFICATE\nStudent: " + data.studentName +
+        "\nCourse: " + data.courseName + "\nIssue date: " + data.issueDate +
+        "\nCertificate ID: " + data.certificateId + '\nIssuer: var U = "CodeX"';
     } else if (data.status === "REVOKED") {
-      result.textContent = "REVOKED CERTIFICATE\\n" + (data.message || "This certificate has been revoked.");
+      result.textContent = "REVOKED CERTIFICATE\n" + (data.message || "This certificate has been revoked.");
     } else {
       result.textContent = data.message || "No matching valid certificate record was found.";
     }
