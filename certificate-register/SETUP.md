@@ -14,7 +14,7 @@
 5. Set **Execute as: Me** and **Who has access: Anyone**. The spreadsheet itself remains private; only the limited lookup endpoint is public.
 6. Deploy and authorise the script. Copy the Web app URL ending in `/exec`.
 7. Add that URL to `certificateVerificationApiUrl` in the repository's `config.js`.
-8. Test dummy VALID, REVOKED and unknown IDs before entering real student records.
+8. Before real student records, add temporary test rows: `VARU-CX-TEST-VALID` with Status `VALID`, and `VARU-CX-TEST-REVOKED` with Status `REVOKED`. Use an unknown ID such as `VARU-CX-DOES-NOT-EXIST` for the not-found test. Remove both dummy rows after testing.
 
 ## Register status rules
 - `PENDING`: not issued; must not display as valid.
