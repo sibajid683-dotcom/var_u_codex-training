@@ -15,13 +15,63 @@ document.getElementById("copyUpi").addEventListener("click", async () => {
   catch { button.textContent = "UPI: sibajidasdas19@okicici"; }
 });
 const config = window.CODEX_CONFIG || {};
+
+function codexLookupCertificate(apiUrl, certificateId) {
+  return new Promise((resolve, reject) => {
+    const callbackName = "__codexCertificateLookup";
+    const script = document.createElement("script");
+    let finished = false;
+    const cleanup = () => {
+      if (script.parentNode) script.parentNode.removeChild(script);
+      try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+    };
+    const timer = window.setTimeout(() => {
+      if (finished) return;
+      finished = true; cleanup(); reject(new Error("Verification request timed out."));
+    }, 12000);
+    window[callbackName] = data => {
+      if (finished) return;
+      finished = true; window.clearTimeout(timer); cleanup(); resolve(data);
+    };
+    script.onerror = () => {
+      if (finished) return;
+      finished = true; window.clearTimeout(timer); cleanup(); reject(new Error("Verification service could not be reached."));
+    };
+    const separator = apiUrl.includes("?") ? "&" : "?";
+    script.src = apiUrl + separator + "id=" + encodeURIComponent(certificateId) +
+      "&callback=" + encodeURIComponent("window." + callbackName);
+    document.head.appendChild(script);
+  });
+}
+
 document.getElementById("verifyForm").addEventListener("submit", async event => {
-  event.preventDefault(); const id = document.getElementById("certificateId").value.trim();
-  const result = document.getElementById("verifyResult"); if (!id) return;
-  if (!config.certificateVerificationApiUrl) { result.textContent = "The CodeX public verification register is not connected yet. Please contact varucodex@gmail.com to check this certificate record."; return; }
-  result.textContent = "Checking the CodeX register…";
-  try { const response = await fetch(config.certificateVerificationApiUrl + "?id=" + encodeURIComponent(id)); if (!response.ok) throw new Error(); const data = await response.json(); result.textContent = data.message || (data.valid ? "Certificate record found." : "No matching certificate record was found."); }
-  catch { result.textContent = "The verification service could not be reached. Please contact varucodex@gmail.com."; }
+  event.preventDefault();
+  const id = document.getElementById("certificateId").value.trim();
+  const result = document.getElementById("verifyResult");
+  const submitButton = event.currentTarget.querySelector('button[type="submit"]');
+  if (!id) return;
+  if (!config.certificateVerificationApiUrl) {
+    result.textContent = "The var U = \"CodeX\" public certificate register is being prepared. Verification is not active yet. Please contact varucodex@gmail.com.";
+    return;
+  }
+  submitButton.disabled = true;
+  result.textContent = "Checking the var U = \"CodeX\" certificate register…";
+  try {
+    const data = await codexLookupCertificate(config.certificateVerificationApiUrl, id);
+    if (data.status === "VALID" && data.valid) {
+      result.textContent = "VALID CERTIFICATE\\nStudent: " + data.studentName +
+        "\\nCourse: " + data.courseName + "\\nIssue date: " + data.issueDate +
+        "\\nCertificate ID: " + data.certificateId + '\\nIssuer: var U = "CodeX"';
+    } else if (data.status === "REVOKED") {
+      result.textContent = "REVOKED CERTIFICATE\\n" + (data.message || "This certificate has been revoked.");
+    } else {
+      result.textContent = data.message || "No matching valid certificate record was found.";
+    }
+  } catch (_) {
+    result.textContent = "The verification service could not be reached. Please try again later or contact varucodex@gmail.com.";
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 
