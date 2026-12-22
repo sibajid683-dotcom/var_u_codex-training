@@ -8,8 +8,11 @@
  * issuer and status. Keep the spreadsheet private.
  */
 function setupRegister() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (!ss) throw new Error("Open this script from the CodeX certificate Google Sheet.");
+  // Standalone Apps Script: connect explicitly to the private CodeX register.
+  const spreadsheetId = "1cuXOFmxOy7uAebvOwByC2ZYW1DedoHP0";
+  const ss = SpreadsheetApp.openById(spreadsheetId);
+  const sheet = ss.getSheetByName("Certificates");
+  if (!sheet) throw new Error('The spreadsheet was opened, but the "Certificates" tab was not found.');
   PropertiesService.getScriptProperties().setProperty("CODEX_REGISTER_SPREADSHEET_ID", ss.getId());
   return 'Register connected: ' + ss.getName();
 }
