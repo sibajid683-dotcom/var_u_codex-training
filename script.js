@@ -74,6 +74,18 @@ document.getElementById("verifyForm").addEventListener("submit", async event => 
   }
 });
 
+// Support QR links that open the website with ?certificate=VARU-CX-2027-0001
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const certificateId = params.get("certificate");
+  if (!certificateId) return;
+  const input = document.getElementById("certificateId");
+  const form = document.getElementById("verifyForm");
+  if (!input || !form) return;
+  input.value = certificateId.trim();
+  form.requestSubmit();
+})();
+
 
 /* Accessible student-benefits overlay */
 (() => {
