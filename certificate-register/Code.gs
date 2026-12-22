@@ -8,7 +8,7 @@
  * Public lookup returns only certificate ID, student name, course, issue date,
  * issuer and status. Never place contact/payment/private information in public fields.
  */
-function doGet(e) {
+function setupRegister() {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  if (!ss) throw new Error("Open this script from the CodeX certificate Google Sheet.");\n  PropertiesService.getScriptProperties().setProperty("CODEX_REGISTER_SPREADSHEET_ID", ss.getId());\n  return "CodeX certificate register connected: " + ss.getName();\n}\n\nfunction doGet(e) {
   const id = String((e && e.parameter && e.parameter.id) || "").trim().toUpperCase();
   const callback = String((e && e.parameter && e.parameter.callback) || "");
   const result = lookupCertificate_(id);
@@ -28,7 +28,7 @@ function doGet(e) {
 function lookupCertificate_(id) {
   if (!id) return { found: false, status: "NOT_FOUND", message: "Enter a certificate ID." };
 
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Certificates");
+  const spreadsheetId = PropertiesService.getScriptProperties().getProperty("CODEX_REGISTER_SPREADSHEET_ID");\n  if (!spreadsheetId) return { found: false, status: "SERVICE_ERROR", message: "Register setup has not been completed." };\n  const sheet = SpreadsheetApp.openById(spreadsheetId).getSheetByName("Certificates");
   if (!sheet) return { found: false, status: "SERVICE_ERROR", message: "Certificate register is not configured." };
 
   const values = sheet.getDataRange().getDisplayValues();
