@@ -1,0 +1,39 @@
+:root{--navy:#0b2238;--navy2:#12344d;--gold:#e8c45d;--ink:#eaf0f4;--muted:#a9bdcb;--green:#73d8ad;--red:#ff8d8d;--line:rgba(190,213,226,.2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 8%,#143b56 0%,#0b2238 42%,#061522 100%);color:var(--ink);font:15px/1.65 "DM Sans",Arial,sans-serif}
+.record-header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,84px);border-bottom:1px solid rgba(232,196,93,.65);background:rgba(5,20,33,.45)}
+.record-brand{font:700 21px "Space Grotesk",sans-serif;color:#fff;text-decoration:none}.record-brand b{color:var(--gold)}
+.record-header-note{font-size:9px;letter-spacing:.2em;color:#91aabc;font-weight:800}
+.record-main{width:min(780px,calc(100% - 36px));margin:38px auto 60px}
+.back-link{display:inline-block;color:#c2d1dc;text-decoration:none;font-size:12px;margin:0 0 18px}.back-link:hover{color:var(--gold)}
+.record-card{padding:clamp(22px,4vw,38px);border:1px solid rgba(190,213,226,.2);border-radius:20px;background:linear-gradient(155deg,rgba(13,39,61,.97),rgba(8,29,47,.98));box-shadow:0 24px 75px rgba(0,0,0,.28)}
+.record-card-top{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.record-issuer{font:700 clamp(20px,3vw,29px) "Space Grotesk",sans-serif;color:#fff}.record-issuer strong{color:var(--gold)}
+.record-issuer small{display:block;margin-top:3px;font:700 8px "DM Sans",sans-serif;letter-spacing:.17em;color:#91aabc}
+.status-pill{white-space:nowrap;padding:6px 12px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.status-checking{background:#25465e;color:#d6e3ec}.status-valid{background:rgba(41,159,111,.18);color:var(--green)}.status-revoked,.status-error{background:rgba(211,76,76,.16);color:var(--red)}.status-notfound{background:rgba(226,183,78,.16);color:#f0cf78}
+.record-rule{height:1px;background:var(--line);margin:24px 0 30px}
+.record-state{text-align:center;padding:12px 0 28px}
+.state-symbol{width:52px;height:52px;display:grid;place-items:center;margin:0 auto 12px;border:2px solid var(--gold);border-radius:50%;color:var(--gold);font-size:28px}
+.record-state h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",sans-serif;color:#fff;margin:0 0 8px}
+.record-state p{margin:0;color:var(--muted)}
+.holder-panel{margin-top:2px;padding:22px;border-radius:14px;background:linear-gradient(135deg,#173d57,#123149);border:1px solid rgba(185,214,230,.08)}
+.field-label{font-size:11px;letter-spacing:.13em;color:#a9bfce;font-weight:700}
+.holder-panel h2{font:700 clamp(25px,4vw,35px)/1.2 "Space Grotesk",sans-serif;color:#fff;margin:8px 0 18px;overflow-wrap:anywhere}
+.holder-rule{height:1px;background:rgba(210,228,239,.22);margin-bottom:18px}
+.record-fields{margin:0;display:grid;gap:14px}
+.record-fields div{display:flex;justify-content:space-between;gap:18px;align-items:baseline}
+.record-fields dt{color:#b7cad7;flex:0 0 38%}
+.record-fields dd{margin:0;text-align:right;color:#fff;font-weight:700;overflow-wrap:anywhere}
+.record-status{margin-top:24px}
+.record-status h2{font:700 18px "Space Grotesk",sans-serif;margin:0 0 8px;color:#fff}
+.record-status p{margin:0;color:var(--green);font-size:16px;font-weight:600}
+.record-card.is-revoked .record-status p,.record-card.is-error .record-status p{color:var(--red)}
+.record-card.is-notfound .record-status p{color:#f0cf78}
+.record-disclaimer{font-size:12px;line-height:1.7;color:#aabcc9;margin:22px 0 0}
+.record-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.action-button{border:1px solid rgba(232,196,93,.55);background:rgba(232,196,93,.1);color:#f0d27b;border-radius:6px;padding:10px 14px;font-weight:700;cursor:pointer}
+.action-link{font-size:12px;color:#c7d8e3;text-decoration:none}.action-link:hover{color:var(--gold)}
+.record-footnote{text-align:center;color:#8ea6b7;font-size:12px;margin-top:20px}.record-footnote a{color:#e8c45d;text-decoration:none}
+@media(max-width:560px){.record-header{height:64px;padding:0 18px}.record-header-note{font-size:7px;letter-spacing:.1em}.record-main{margin:22px auto 38px}.record-card{border-radius:15px;padding:20px}.record-card-top{align-items:flex-start}.record-issuer small{font-size:7px}.status-pill{font-size:9px;padding:5px 8px}.record-fields div{display:block}.record-fields dt{font-size:12px}.record-fields dd{text-align:left;margin-top:2px}.record-actions{align-items:stretch;flex-direction:column}.action-button{width:100%}}
+@media(prefers-reduced-motion:no-preference){.record-card{animation:card-enter .55s cubic-bezier(.2,.75,.2,1) both}@keyframes card-enter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}}
