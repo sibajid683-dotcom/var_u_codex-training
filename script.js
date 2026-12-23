@@ -44,48 +44,12 @@ function codexLookupCertificate(apiUrl, certificateId) {
   });
 }
 
-document.getElementById("verifyForm").addEventListener("submit", async event => {
+document.getElementById("verifyForm").addEventListener("submit", event => {
   event.preventDefault();
   const id = document.getElementById("certificateId").value.trim();
-  const result = document.getElementById("verifyResult");
-  const submitButton = event.currentTarget.querySelector('button[type="submit"]');
   if (!id) return;
-  if (!config.certificateVerificationApiUrl) {
-    result.textContent = "The var U = \"CodeX\" public certificate register is being prepared. Verification is not active yet. Please contact varucodex@gmail.com.";
-    return;
-  }
-  submitButton.disabled = true;
-  result.textContent = "Checking the var U = \"CodeX\" certificate register…";
-  try {
-    const data = await codexLookupCertificate(config.certificateVerificationApiUrl, id);
-    if (data.status === "VALID" && data.valid) {
-      result.textContent = "VALID CERTIFICATE\nStudent: " + data.studentName +
-        "\nCourse: " + data.courseName + "\nIssue date: " + data.issueDate +
-        "\nCertificate ID: " + data.certificateId + '\nIssuer: var U = "CodeX"';
-    } else if (data.status === "REVOKED") {
-      result.textContent = "REVOKED CERTIFICATE\n" + (data.message || "This certificate has been revoked.");
-    } else {
-      result.textContent = data.message || "No matching valid certificate record was found.";
-    }
-  } catch (_) {
-    result.textContent = "The verification service could not be reached. Please try again later or contact varucodex@gmail.com.";
-  } finally {
-    submitButton.disabled = false;
-  }
+  window.location.href = "certificate-record.html?certificate=" + encodeURIComponent(id);
 });
-
-// Support QR links that open the website with ?certificate=VARU-CX-2027-0001
-(() => {
-  const params = new URLSearchParams(window.location.search);
-  const certificateId = params.get("certificate");
-  if (!certificateId) return;
-  const input = document.getElementById("certificateId");
-  const form = document.getElementById("verifyForm");
-  if (!input || !form) return;
-  input.value = certificateId.trim();
-  form.requestSubmit();
-})();
-
 
 /* Accessible student-benefits overlay */
 (() => {
