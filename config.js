@@ -3,5 +3,5 @@
 window.CODEX_CONFIG = {
   googleFormUrl: "https://forms.gle/5FwZUkMJnGCf7vWj6",
   monthlyPaymentFormUrl: "",
-  certificateVerificationApiUrl: ""
+  certificateVerificationApiUrl: "https://script.google.com/macros/s/AKfycbzrTyOZT00AQLUsr0Drw0ByJ7SHjyjjNKjyDVep7dMiC3sPnSfJS1FUqqvsNI-45ipAaQ/exec"
 };
