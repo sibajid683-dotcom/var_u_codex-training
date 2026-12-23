@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2238">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Certificate Verification | var U = "CodeX"</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="certificate-record.css">
+</head>
+<body>
+  <header class="record-header">
+    <a class="record-brand" href="./">var U = <b>"CodeX"</b></a>
+    <span class="record-header-note">CERTIFICATE RECORD SYSTEM · 001</span>
+  </header>
+  <main class="record-main">
+    <a class="back-link" href="./#verify">← Back to certificate search</a>
+    <article class="record-card" id="recordCard" aria-live="polite">
+      <div class="record-card-top">
+        <div class="record-issuer">var U = <strong>"CodeX"</strong><small>INDEPENDENT GEOSPATIAL TRAINING INITIATIVE</small></div>
+        <span class="status-pill status-checking" id="statusPill">Checking record</span>
+      </div>
+      <div class="record-rule"></div>
+      <section class="record-state" id="recordState">
+        <div class="state-symbol" aria-hidden="true">⌁</div>
+        <h1>Checking certificate</h1>
+        <p>Connecting to the official CodeX certificate register…</p>
+      </section>
+      <section class="holder-panel" id="holderPanel" hidden>
+        <span class="field-label">CERTIFICATE HOLDER</span>
+        <h2 id="studentName">Student name</h2>
+        <div class="holder-rule"></div>
+        <dl class="record-fields">
+          <div><dt>Certificate ID</dt><dd id="certificateId">—</dd></div>
+          <div><dt>Programme</dt><dd id="courseName">—</dd></div>
+          <div><dt>Duration</dt><dd id="courseDuration">—</dd></div>
+          <div><dt>Issue date</dt><dd id="issueDate">—</dd></div>
+          <div><dt>Issuing authority</dt><dd>var U = "CodeX"</dd></div>
+        </dl>
+      </section>
+      <section class="record-status">
+        <h2>Certificate status</h2>
+        <p id="statusDescription">Please wait while the record is checked.</p>
+      </section>
+      <p class="record-disclaimer">This record confirms the certificate information registered by var U = "CodeX". It documents completion of an independent training programme and does not represent a university degree, academic credit or government-accredited qualification.</p>
+      <div class="record-actions">
+        <button type="button" class="action-button" id="copyRecordLink">Copy verification link</button>
+        <a class="action-link" href="./#verify">Check another certificate</a>
+      </div>
+    </article>
+    <p class="record-footnote">For questions about a certificate record, contact <a href="mailto:varucodex@gmail.com">varucodex@gmail.com</a>.</p>
+  </main>
+  <script src="config.js"></script>
+  <script src="certificate-record.js"></script>
+</body>
+</html>
